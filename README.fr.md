@@ -1,6 +1,6 @@
 # Server Dashboard
 
-**Tout ton homelab sur une seule page.** Tes services, tes machines, Docker et 40 widgets, dans un tableau de bord léger que tu héberges toi-même.
+**Tout ton homelab sur une seule page.** Tes services, tes machines, Docker et 41 widgets, dans un tableau de bord léger que tu héberges toi-même.
 
 [![Dernière version](https://img.shields.io/github/v/release/Circule-studio/server-dashboard?label=version)](https://github.com/Circule-studio/server-dashboard/releases)
 [![CI](https://github.com/Circule-studio/server-dashboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Circule-studio/server-dashboard/actions/workflows/ci.yml)
@@ -38,13 +38,13 @@
 - **Sur ton téléphone** : l'interface s'adapte et s'installe comme une application.
 - **Léger et lisible** : Node.js avec une seule dépendance (Express), sans base de données ni étape de build. Tes clés API restent sur le serveur.
 
-## 40 widgets
+## 41 widgets
 
 | Famille | Services |
 |---|---|
 | **Serveurs et sauvegardes** | Proxmox VE, Proxmox Backup Server, sauvegardes Proxmox, sauvegarde par script, Pulse, Glances, Agent, Mises à jour, Scrutiny, Watchtower |
 | **Médias** | Jellyfin, Plex, qBittorrent, Sonarr, Radarr, Lidarr, Readarr, Prowlarr, Bazarr, Spotify, Immich |
-| **Réseau et sécurité** | Pi-hole, AdGuard Home, CrowdSec, Wazuh, Authelia, Traefik, Nginx Proxy Manager, Uptime Kuma, Speedtest Tracker |
+| **Réseau et sécurité** | Pi-hole, AdGuard Home, CrowdSec, Wazuh, Melissae, Authelia, Traefik, Nginx Proxy Manager, Uptime Kuma, Speedtest Tracker |
 | **Maison et quotidien** | Home Assistant, Frigate, Météo, Calendrier iCal, flux RSS / Atom |
 | **Web et développement** | Loki / Grafana, GoAccess, Alwaysdata, GitHub, API personnalisée pour tout le reste |
 

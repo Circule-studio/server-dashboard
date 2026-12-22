@@ -33,6 +33,7 @@
 //   CrowdSec     http://localhost:18093  machine dashboard / crowdsec-pass, ou clé de bouncer crowdsec-bouncer
 //   Traefik      http://localhost:18094 (sans mot de passe) ou :18098 avec traefik / traefik-pass
 //   Wazuh        API http://localhost:18095  wazuh-wui / wazuh-pass ; indexer http://localhost:18097  admin:indexer-pass
+//   Melissae     http://localhost:18105  analyste / melissae-pass (honeypot)
 //   Registre     http://localhost:18099 : images du faux Docker, pour le widget Mises à jour
 //   Loki         http://localhost:18100 (sans mot de passe) ou :18103 avec loki / loki-pass ou le jeton loki-token
 //   Authelia     http://localhost:18101 (métriques)
@@ -41,7 +42,7 @@
 // Faux Docker : lancer le dashboard avec la variable DOCKER_SOCKET affichée au démarrage.
 // Un fichier par service dans dev/mocks/ : pour en ajouter un, crée-le et ajoute-le à la liste.
 const SERVICES = ['jellyfin', 'plex', 'qbittorrent', 'arr', 'proxmox', 'pulse', 'glances', 'uptimekuma', 'weather', 'immich', 'pihole', 'adguard',
-  'frigate', 'homeassistant', 'npm', 'github', 'goaccess', 'alwaysdata', 'rss', 'ical', 'customapi', 'pbs', 'scrutiny', 'speedtest', 'crowdsec', 'traefik', 'wazuh', 'registry', 'loki', 'authelia', 'watchtower', 'spotify'];
+  'frigate', 'homeassistant', 'npm', 'github', 'goaccess', 'alwaysdata', 'rss', 'ical', 'customapi', 'pbs', 'scrutiny', 'speedtest', 'crowdsec', 'traefik', 'wazuh', 'melissae', 'registry', 'loki', 'authelia', 'watchtower', 'spotify'];
 // « mocks prêts » seulement une fois chaque faux service à l'écoute. Avant, il partait tout de suite : avec
 // un autre « npm run mocks » déjà lancé, les ports étaient pris, le processus s'arrêtait, et npm test
 // interrogeait sans le dire les faux services de l'autre terminal (#169).

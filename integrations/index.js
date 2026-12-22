@@ -2,7 +2,7 @@
 // famille : arr.js pour Sonarr et Radarr, dns.js pour Pi-hole et AdGuard Home), qui exporte
 // { type: définition }. Une définition contient :
 //   fields        champs du widget : url, apiKey, username, password, location, repo, entities, feeds, slug, indexerUrl, query,
-//                 mappings (valeurs choisies de l'API personnalisée)
+//                 mappings (valeurs choisies de l'API personnalisée), insecureTls (case « certificat non vérifié »)
 //   fetch(w)      récupère les données du widget w (une promesse)
 //   withWidgets   fetch reçoit aussi tous les widgets de la config (mises à jour : les agents)
 //   refresh(w, widgets) avant un rafraîchissement demandé (bouton ⟳) : oublier ses caches, prévenir l'agent…
@@ -22,13 +22,13 @@
 //   history(w, range, query, loadData) : courbes d'une machine du widget (voir history.js).
 //   alerts(d, w)  éléments surveillés par les notifications quand « M'alerter » est coché :
 //                 [{ id stable, name, url, online, problem?, value? }] tirés des données d (ex. VM
-//                 Proxmox arrêtée). problem : 'disk', 'cert', 'backup', 'lastbackup', 'smart', 'attacks' ou 'security' pour un message adapté (notify.js)
+//                 Proxmox arrêtée). problem : 'disk', 'cert', 'backup', 'lastbackup', 'smart', 'attacks', 'security' ou 'triage' pour un message adapté (notify.js)
 //   offlineCodes  codes d'erreur qui veulent dire « machine éteinte » : alerte sur `${id}:machine`
 
 const { request, fail } = require('./lib');
 
 // Ordre d'affichage dans le formulaire de l'interface : voir public/widgets/.
-const FILES = ['weather', 'github', 'immich', 'goaccess', 'alwaysdata', 'rss', 'ical', 'npm', 'homeassistant', 'frigate', 'dns', 'proxmox', 'pbs', 'scrutiny', 'crowdsec', 'traefik', 'wazuh', 'speedtest', 'pulse',
+const FILES = ['weather', 'github', 'immich', 'goaccess', 'alwaysdata', 'rss', 'ical', 'npm', 'homeassistant', 'frigate', 'dns', 'proxmox', 'pbs', 'scrutiny', 'crowdsec', 'traefik', 'wazuh', 'melissae', 'speedtest', 'pulse',
   'glances', 'agent', 'updates', 'loki', 'authelia', 'watchtower', 'backups', 'spotify', 'uptimekuma', 'jellyfin', 'plex', 'qbittorrent', 'arr', 'customapi'];
 const INTEGRATIONS = Object.assign({}, ...FILES.map((f) => require(`./${f}`)));
 

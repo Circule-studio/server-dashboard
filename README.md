@@ -1,6 +1,6 @@
 # Server Dashboard
 
-**Your whole homelab on one page.** Your services, your machines, Docker and 40 widgets, in a lightweight dashboard you host yourself.
+**Your whole homelab on one page.** Your services, your machines, Docker and 41 widgets, in a lightweight dashboard you host yourself.
 
 [![Latest release](https://img.shields.io/github/v/release/Circule-studio/server-dashboard?label=release)](https://github.com/Circule-studio/server-dashboard/releases)
 [![CI](https://github.com/Circule-studio/server-dashboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Circule-studio/server-dashboard/actions/workflows/ci.yml)
@@ -38,13 +38,13 @@
 - **On your phone**: the interface adapts and installs like an app.
 - **Light and readable**: Node.js with a single dependency (Express), no database and no build step. Your API keys stay on the server.
 
-## 40 widgets
+## 41 widgets
 
 | Family | Services |
 |---|---|
 | **Servers and backups** | Proxmox VE, Proxmox Backup Server, Proxmox backups, script backup, Pulse, Glances, Agent, Updates, Scrutiny, Watchtower |
 | **Media** | Jellyfin, Plex, qBittorrent, Sonarr, Radarr, Lidarr, Readarr, Prowlarr, Bazarr, Spotify, Immich |
-| **Network and security** | Pi-hole, AdGuard Home, CrowdSec, Wazuh, Authelia, Traefik, Nginx Proxy Manager, Uptime Kuma, Speedtest Tracker |
+| **Network and security** | Pi-hole, AdGuard Home, CrowdSec, Wazuh, Melissae, Authelia, Traefik, Nginx Proxy Manager, Uptime Kuma, Speedtest Tracker |
 | **Home and daily life** | Home Assistant, Frigate, Weather, iCal calendar, RSS / Atom feeds |
 | **Web and development** | Loki / Grafana, GoAccess, Alwaysdata, GitHub, a custom API widget for everything else |
 
