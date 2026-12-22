@@ -2,7 +2,7 @@
 
 🇬🇧 [English version](WIDGETS.md) · [Retour au README](../README.fr.md) · [Guide](GUIDE.fr.md)
 
-Les 40 widgets, par famille, puis [où trouver leurs identifiants](#où-trouver-les-identifiants). Tu en ajoutes un avec **Connexion > Éditer > + Widget**.
+Les 41 widgets, par famille, puis [où trouver leurs identifiants](#où-trouver-les-identifiants). Tu en ajoutes un avec **Connexion > Éditer > + Widget**.
 
 ## Serveurs et sauvegardes
 
@@ -31,6 +31,7 @@ Les 40 widgets, par famille, puis [où trouver leurs identifiants](#où-trouver-
 - **Pi-hole / AdGuard Home** : requêtes DNS, requêtes bloquées et pourcentage, état de la protection (avec la pause en cours).
 - **CrowdSec** : les attaques détectées sur ton serveur dans les dernières 24 h (adresse, pays, opérateur, scénario), les plus actifs, et les adresses bannies ; alerte en cas de pic.
 - **Wazuh** : les agents actifs et déconnectés, et, avec l’indexer, les alertes de sécurité des 24 h par gravité ; alerte quand un agent se déconnecte ou en cas d’alerte critique.
+- **Melissae** ([honeypot](https://github.com/ilostmypassword/Melissae-Honeypot-Framework)) : événements et attaquants des dernières 24 h, protocoles visés, alertes à trier, attaquants les plus dangereux, campagnes actives et capteurs en panne (blocs au choix) ; alerte quand Melissae ou un capteur ne répond plus, ou quand une alerte critique attend d’être triée.
 - **Authelia** : connexions réussies, refusées et bloquées, double authentification, accès autorisés et refusés.
 - **Traefik** : routeurs, services et middlewares, avec ceux en erreur ou en alerte ; alerte quand un routeur tombe en erreur.
 - **Nginx Proxy Manager** : hôtes actifs et désactivés, certificats SSL triés par date d’expiration, ceux qui expirent dans les 14 jours mis en évidence.
@@ -74,6 +75,7 @@ Les 40 widgets, par famille, puis [où trouver leurs identifiants](#où-trouver-
 | GoAccess | URL du rapport JSON (`goaccess … -o rapport.json`) | Aucune clé. Pour ne rien exposer de sensible, génère un rapport limité au panneau des visiteurs (`--ignore-panel` pour tous les autres, dont `HOSTS`) : il ne contient aucune adresse IP |
 | Alwaysdata | Jeton d’API + nom du compte (facultatif) | Alwaysdata > Profil > Gestion des jetons. Le compte n’est utile que si le jeton en gère plusieurs. Le widget lit seulement la liste des sites, puis teste lui-même leur première adresse (HTTPS, sinon HTTP) |
 | Wazuh | URL de l’API du manager (`https://IP:55000`) + utilisateur et mot de passe de l’API ; facultatif : URL de l’indexer (`https://IP:9200`) et `utilisateur:mot de passe` de l’indexer | Compte de l’API Wazuh (idéalement avec le rôle `readonly`). Sans l’indexer, seuls les agents s’affichent. Certificats auto-signés acceptés |
+| Melissae | URL de son dashboard (`https://IP`, pas le port 8443 des capteurs) + utilisateur et mot de passe | Melissae 2.10 ou plus. Pour un compte séparé, sur le manager : `htpasswd -B manager/dashboard/conf/htpasswd server-dashboard`. Melissae n’a pas de compte en lecture seule : ce compte ouvre aussi son dashboard. Certificat auto-signé accepté sur le réseau local ; à une adresse publique, coche « Accepter un certificat non vérifié » (le mot de passe peut alors être intercepté : un VPN ou un certificat valide est plus sûr). Un visiteur non connecté ne voit que les nombres |
 | Spotify | Client ID + Client Secret d’une application créée sur [developer.spotify.com](https://developer.spotify.com/dashboard), puis connexion du compte dans le widget | Son propriétaire doit avoir **Spotify Premium** (règle de Spotify). Enregistre le widget, rouvre-le et suis les trois étapes. Le dashboard n’étant pas en https, la page de retour ne s’affiche pas : recopie son adresse. La connexion est à refaire tous les 6 mois |
 | Loki / Grafana | URL de Loki (`http://IP:3100`) ; identifiant et mot de passe si un reverse proxy la protège ; ou URL de Grafana avec le chemin de la source (`https://grafana/api/datasources/proxy/uid/UID`) et un jeton de compte de service (rôle Viewer) | Sélecteur LogQL facultatif, ex. `{job="varlogs"}`. Les lignes d’erreur ne sont montrées qu’aux admins |
 | Authelia | URL des métriques (`http://IP:9959`) | Dans sa configuration : `telemetry: { metrics: { enabled: true } }`. Compteurs depuis son démarrage. Authelia ne publie pas le nombre de sessions actives |
