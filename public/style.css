@@ -644,6 +644,12 @@ dialog textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; 
 .ical-list .dot { display: inline-block; vertical-align: middle; width: 8px; height: 8px; border-radius: 50%; }
 .crowdsec-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .crowdsec-chips .badge { color: var(--muted); background: var(--veil); padding: 1px 8px; font-size: 0.74rem; }
+[data-field="insecureTls"] { margin-bottom: 14px; }
+[data-field="insecureTls"] small { display: block; font-size: 0.75rem; }
+.melissae-sensors { margin-top: 10px; }
+.melissae-protocols { margin-top: 10px; }
+.widget-melissae .item-title a { color: inherit; text-decoration: none; }
+.widget-melissae .item-title a:hover { text-decoration: underline; }
 .traefik-meta { margin: 8px 0 0; font-size: 0.78rem; }
 /* Widget Mises à jour : badge cliquable, puis détail par machine (#122). */
 .updates-details > summary { cursor: pointer; list-style-position: outside; margin-left: 16px; }

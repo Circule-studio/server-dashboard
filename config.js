@@ -120,6 +120,7 @@ const OPTIONAL_FIELDS = {
   feeds: (w) => sanitizeFeeds(w.feeds),
   mappings: (w) => sanitizeMappings(w.mappings),
   view3d: (w) => w.view3d === true, // widget Agent : maquette 3D de Raspberry Pi
+  insecureTls: (w) => w.insecureTls === true,
 };
 
 // Réglages des chiffres d'un widget (#96), rangés par libellé : masqué, seuils orange et rouge.
@@ -198,7 +199,7 @@ function sanitizeWidgets(list, previous = []) {
 
 // Réglages qui ne servent qu'au formulaire d'édition, réservés à l'admin connecté : une adresse de flux
 // contient souvent un jeton (?token=…), les autres décrivent le réseau interne (#155).
-const ADMIN_ONLY_FIELDS = ['username', 'feeds', 'query', 'indexerUrl', 'entities', 'mappings'];
+const ADMIN_ONLY_FIELDS = ['username', 'feeds', 'query', 'indexerUrl', 'entities', 'mappings', 'insecureTls'];
 
 // Version envoyée au navigateur : jamais de clés API ni de mots de passe,
 // et les noms d'utilisateur seulement pour un admin connecté.
