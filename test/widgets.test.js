@@ -95,12 +95,13 @@ const WIDGETS = [
   { id: 'wazuh-web', type: 'wazuh', url: 'http://localhost:18094', username: 'wazuh-wui', password: 'wazuh-pass' },
   { id: 'wazuh-badindex', type: 'wazuh', url: 'http://localhost:18095', username: 'wazuh-wui', password: 'wazuh-pass', indexerUrl: 'http://localhost:18094', apiKey: 'admin:indexer-pass' },
   { id: 'wazuh-bad', type: 'wazuh', url: 'http://localhost:18095', username: 'wazuh-wui', password: 'faux' },
-  { id: 'melissae', type: 'melissae', name: 'Honeypot', url: 'http://localhost:18105', username: 'analyste', password: 'melissae-pass' },
-  { id: 'melissae-short', type: 'melissae', url: 'http://localhost:18105/', username: 'analyste', password: 'melissae-pass', sections: ['campaigns', 'inconnu'] },
-  { id: 'melissae-bad', type: 'melissae', url: 'http://localhost:18105', username: 'analyste', password: 'faux' },
-  { id: 'melissae-page', type: 'melissae', url: 'http://localhost:18105/alerts', username: 'analyste', password: 'melissae-pass' },
-  { id: 'melissae-404', type: 'melissae', url: 'http://localhost:18101', username: 'analyste', password: 'melissae-pass' },
-  { id: 'melissae-off', type: 'melissae', url: 'http://localhost:9', username: 'analyste', password: 'melissae-pass' },
+  { id: 'melissae', type: 'melissae', name: 'Honeypot', url: 'http://localhost:18105', apiKey: 'mls_melissae-token' },
+  { id: 'melissae-short', type: 'melissae', url: 'http://localhost:18105/', apiKey: 'mls_melissae-token', username: 'analyste', password: 'melissae-pass', sections: ['campaigns', 'inconnu'] },
+  { id: 'melissae-bad', type: 'melissae', url: 'http://localhost:18105', apiKey: 'mls_mauvais-melissae' },
+  { id: 'melissae-empty', type: 'melissae', url: 'http://localhost:18105' },
+  { id: 'melissae-page', type: 'melissae', url: 'http://localhost:18105/alerts', apiKey: 'mls_melissae-token' },
+  { id: 'melissae-404', type: 'melissae', url: 'http://localhost:18101', apiKey: 'mls_melissae-token' },
+  { id: 'melissae-off', type: 'melissae', url: 'http://localhost:9', apiKey: 'mls_melissae-token' },
   { id: 'loki', type: 'loki', url: 'http://localhost:18100' },
   { id: 'loki-basic', type: 'loki', url: 'http://localhost:18103', username: 'loki', password: 'loki-pass' },
   { id: 'loki-grafana', type: 'loki', url: 'http://localhost:18103/api/datasources/proxy/uid/abc', apiKey: 'loki-token' },
@@ -160,7 +161,7 @@ const WIDGETS = [
   { id: 'customapi-bad', type: 'customapi', url: 'http://localhost:18092/prive', apiKey: 'mauvaise-cle-api', mappings: 'data.users.count' },
   { id: 'customapi-text', type: 'customapi', url: 'http://localhost:18092/texte', mappings: 'data.users.count' },
 ];
-const SECRETS = ['melissae-pass', 'client-secret', 'mauvais-secret', 'refresh-spotify', 'refresh-expire', 'loki-pass', 'loki-token', 'mauvais-loki', 'watchtower-token', 'mauvais-wt', 'traefik-pass', 'wazuh-pass', 'indexer-pass', 'crowdsec-pass', 'crowdsec-bouncer', 'speedtest-token', 'pbs-secret', 'lidarr-key', 'readarr-key', 'prowlarr-key', 'bazarr-key', 'custom-key', 'api-pass', 'mauvaise-cle-api', 'agenda-pass', 'localhost:18091/agenda.ics', 'alwaysdata-token', 'mauvais-jeton-ad', 'alwaysdata-ip-token', 'jf-key', 'secret', 'sonarr-key', 'radarr-key', 'pve-secret', 'pulse-token', 'immich-key', 'pihole-pass', 'adguard-pass', 'mauvaise-cle', 'immich-user-key', 'npm-pass', 'ha-token', 'mauvais-jeton', 'frigate-pass', 'glances-pass', 'plex-token', 'mauvais-token'];
+const SECRETS = ['melissae-pass', 'mls_melissae-token', 'mls_mauvais-melissae', 'client-secret', 'mauvais-secret', 'refresh-spotify', 'refresh-expire', 'loki-pass', 'loki-token', 'mauvais-loki', 'watchtower-token', 'mauvais-wt', 'traefik-pass', 'wazuh-pass', 'indexer-pass', 'crowdsec-pass', 'crowdsec-bouncer', 'speedtest-token', 'pbs-secret', 'lidarr-key', 'readarr-key', 'prowlarr-key', 'bazarr-key', 'custom-key', 'api-pass', 'mauvaise-cle-api', 'agenda-pass', 'localhost:18091/agenda.ics', 'alwaysdata-token', 'mauvais-jeton-ad', 'alwaysdata-ip-token', 'jf-key', 'secret', 'sonarr-key', 'radarr-key', 'pve-secret', 'pulse-token', 'immich-key', 'pihole-pass', 'adguard-pass', 'mauvaise-cle', 'immich-user-key', 'npm-pass', 'ha-token', 'mauvais-jeton', 'frigate-pass', 'glances-pass', 'plex-token', 'mauvais-token'];
 
 before(async () => {
   dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sd-test-'));
@@ -465,41 +466,74 @@ test('Wazuh : agents, alertes de l’indexer, sans indexer', async () => {
   assert.ok(!visitor.text.includes('"nas"'), 'pas de nom de machine');
 });
 
-test('Melissae : 24 h, alertes à trier, attaquants, campagnes, capteurs', async () => {
+test('Melissae : attaquants des 24 h et campagnes, avec un jeton de lecture', async () => {
   const d = await widget('melissae');
-  assert.deepEqual([d.events, d.attackers, d.alerts], [18432, 317, { open: 3, critical: 1 }]);
-  assert.deepEqual(d.protocols.map((p) => p.name), ['ssh', 'http', 'telnet', 'ftp', 'mqtt'], 'du plus visé au moins visé, sans les protocoles à zéro');
-  assert.deepEqual(d.sensors.map((s) => [s.name, s.state]), [['atelier', 'installing'], ['dmz', 'down'], ['nas-leurre', 'degraded'], ['vps-paris', 'ok']]);
-  assert.deepEqual(d.recentAlerts[0], { rule: 'SSH login after brute force', ip: '203.0.113.24', severity: 'critical', count: 3, time: d.recentAlerts[0].time });
-  assert.deepEqual(d.topAttackers.map((a) => [a.ip, a.score, a.verdict, a.country]), [['203.0.113.24', 92, 'malicious', 'NL'], ['198.51.100.7', 61, 'suspicious', 'BR'], ['2001:db8::42', 12, 'benign', '']]);
-  assert.deepEqual([d.campaigns.total, d.campaigns.list.map((c) => [c.id, c.size, c.isNew])], [2, [[7, 14, false], [9, 1, true]]]);
-  assert.ok(!JSON.stringify(d).includes('.lan'), 'adresse des capteurs jamais envoyée');
+  assert.deepEqual([d.attackers, d.verdicts, d.activeCampaigns], [6, { malicious: 1, suspicious: 1 }, 3]);
+  assert.deepEqual(d.topAttackers.map((a) => [a.ip, a.score, a.verdict, a.country, a.as]), [
+    ['203.0.113.24', 92, 'malicious', 'NL', 'Example Hosting'], ['198.51.100.7', 61, 'suspicious', 'BR', 'Example Telecom'], ['192.0.2.77', 24, 'benign', 'US', 'Example Cloud'],
+    ['2001:db8::42', 12, 'benign', '', ''], ['192.0.2.61', 8, 'benign', 'DE', 'FAI'],
+  ], 'les plus dangereux, alors que l’API trie par adresse');
+  assert.deepEqual(d.topAttackers[0].protocols, ['ssh', 'telnet']);
+  assert.deepEqual([d.campaigns.total, d.campaigns.list.map((c) => [c.id, c.size, c.isNew, c.confidence])], [3, [[7, 14, false, 'high'], [9, 1, true, 'low'], [3, 5, false, 'medium']]], 'la plus récente d’abord');
 
   const short = await widget('melissae-short');
-  assert.deepEqual([short.sections, short.recentAlerts, short.topAttackers, short.campaigns.total], [['campaigns'], null, null, 2], 'blocs non choisis : pas demandés');
+  assert.deepEqual([short.sections, short.attackers, short.topAttackers, short.campaigns.total], [['campaigns'], 6, null, 3], 'bloc non choisi : absent');
 
   const { json: cfg } = await api('GET', '/api/config');
   const tls = (list) => ['melissae', 'melissae-short', 'jellyfin'].map((id) => list.find((w) => w.id === id).insecureTls);
   assert.deepEqual(tls(cfg.widgets), [false, false, undefined]);
+  const saved1 = cfg.widgets.find((w) => w.id === 'melissae-short');
+  assert.deepEqual([saved1.hasApiKey, 'username' in saved1, 'hasPassword' in saved1], [true, false, false], 'ni compte ni mot de passe enregistrés');
   const put = await api('PUT', '/api/config', { ...cfg, widgets: cfg.widgets.map((w) => ({ ...w, insecureTls: w.id === 'melissae-short' ? 'oui' : true })) });
   assert.deepEqual(tls(put.json.widgets), [true, false, undefined]);
   await api('PUT', '/api/config', { ...put.json, widgets: put.json.widgets.map((w) => ({ ...w, insecureTls: false })) });
 
-  const { INTEGRATIONS } = require('../integrations');
-  const items = INTEGRATIONS.melissae.alerts(d, { id: 'm', name: 'Honeypot', url: 'u' });
-  assert.deepEqual(items.filter((i) => !i.online).map((i) => [i.id, i.name, i.problem, i.value]), [['m:sensor:dmz', 'Honeypot · dmz', undefined, undefined], ['m:critical', 'Honeypot', 'triage', 1]]);
-  assert.ok(!items.some((i) => i.id.includes('atelier')), 'capteur en cours d’installation : pas surveillé');
-
   const saved = cookie;
   cookie = '';
   const visitor = await api('GET', '/api/widgets/melissae');
-  cookie = saved;
-  assert.deepEqual([visitor.json.events, visitor.json.alerts.critical, visitor.json.sensors.length, visitor.json.hidden], [18432, 1, 4, true]);
-  cookie = '';
   const pub = (await api('GET', '/api/config')).json.widgets.find((w) => w.id === 'melissae');
   cookie = saved;
-  assert.ok(!('insecureTls' in pub) && !('username' in pub), 'réglages cachés aux visiteurs');
-  assert.ok(!/dmz|203\.0\.113|Credential|SSH login/.test(visitor.text), 'aucun détail');
+  assert.deepEqual([visitor.json.attackers, visitor.json.activeCampaigns, visitor.json.hidden], [6, 3, true]);
+  assert.ok(!('insecureTls' in pub), 'réglage caché aux visiteurs');
+  assert.ok(!/203\.0\.113|Credential|Example/.test(visitor.text), 'aucun détail');
+});
+
+test('Melissae : les plus dangereux, quel que soit le nombre d’attaquants', async () => {
+  const http = require('node:http');
+  const { INTEGRATIONS } = require('../integrations');
+  const seen = [];
+  let threats = [];
+  const server = http.createServer((req, res) => {
+    seen.push(req.headers.authorization);
+    const q = new URL(req.url, 'http://x').searchParams;
+    const list = threats.filter((x) => x.score >= Number(q.get('min_score') || 0));
+    res.end(JSON.stringify({ total: list.length, threats: list.slice(0, Number(q.get('limit'))), campaigns: [] }));
+  });
+  const url = `http://localhost:${await listen(server)}`;
+  const top = async (scores) => {
+    threats = scores.map((score, i) => ({ ip: `198.51.100.${i + 10}`, score }));
+    const d = await INTEGRATIONS.melissae.fetch({ id: 'm', url, apiKey: 'mls_x' });
+    return d.topAttackers.map((a) => `${a.ip.slice(11)}:${a.score}`);
+  };
+  try {
+    assert.deepEqual(await top([]), []);
+    assert.deepEqual(await top([0, 40]), ['11:40', '10:0'], 'moins de cinq attaquants');
+    assert.deepEqual(await top([7, 50, 50, 50, 50, 99]), ['15:99', '11:50', '12:50', '13:50', '14:50'], 'ex æquo : par adresse');
+    assert.deepEqual(await top([100, 0, 100, 100, 100]), ['10:100', '12:100', '13:100', '14:100', '11:0']);
+    assert.deepEqual(await top([1, 2, 3, 4, 5, 6]), ['15:6', '14:5', '13:4', '12:3', '11:2']);
+    seen.length = 0;
+    assert.deepEqual(await top(Array.from({ length: 90 }, (_, i) => i)), ['99:89', '98:88', '97:87', '96:86', '95:85']);
+    assert.equal(seen.length, 4, 'peu d’attaquants : pas de requête de plus');
+    const many = (score) => Array.from({ length: 240 }, (_, i) => score(i));
+    assert.deepEqual(await top(many((i) => i % 95)), ['104:94', '199:94', '103:93', '198:93', '102:92'], 'plus d’une page');
+    assert.deepEqual(await top(many((i) => (i === 230 ? 71 : 70))), ['240:71', '10:70', '11:70', '12:70', '13:70'], 'ex æquo sur plusieurs pages');
+    assert.deepEqual(await top(many(() => 100)), ['10:100', '11:100', '12:100', '13:100', '14:100']);
+    assert.deepEqual(await top(many(() => 0)), ['10:0', '11:0', '12:0', '13:0', '14:0']);
+    await assert.rejects(INTEGRATIONS.melissae.fetch({ id: 'm', url, apiKey: 'mls_…' }), (e) => e.key === 'melissae_token');
+    assert.ok(seen.every((x) => x === 'Bearer mls_x'));
+  } finally {
+    server.close();
+  }
 });
 
 test('Pi-hole et AdGuard Home : format commun', async () => {
@@ -678,7 +712,8 @@ test('Erreurs : un code traduisible pour chaque cas', async () => {
     'traefik-bad': 'auth_refused',
     'wazuh-bad': 'wazuh_credentials',
     'wazuh-web': 'wazuh_api',
-    'melissae-bad': 'melissae_credentials',
+    'melissae-bad': 'melissae_token',
+    'melissae-empty': 'melissae_token',
     'melissae-page': 'melissae_api',
     'melissae-404': 'melissae_api',
     'melissae-off': 'unreachable',
@@ -1429,48 +1464,18 @@ test('Notifications : conteneur Proxmox arrêté puis redémarré (« M’alerte
   }
 });
 
-test('Notifications : Melissae, capteur injoignable et alerte critique à trier', async () => {
-  const http = require('node:http');
-  const received = [];
-  const hook = http.createServer((req, res) => {
-    let body = '';
-    req.on('data', (d) => (body += d));
-    req.on('end', () => { received.push(JSON.parse(body).title); res.end('ok'); });
-  });
-  const hookPort = await listen(hook);
-  const mock = (what, value) => fetch(`http://localhost:18105/__mock/${what}/${value}`, { method: 'POST' });
+test('Notifications : Melissae ne répond plus', async () => {
   const { INTEGRATIONS } = require('../integrations');
   const { createMonitor, message } = require('../notify');
-  const w = { id: 'm', name: 'Honeypot', url: 'http://localhost:18105', username: 'analyste', password: 'melissae-pass' };
+  const { alerts, offlineCodes } = INTEGRATIONS.melissae;
+  const w = { id: 'm', name: 'Honeypot', url: 'http://localhost:18105' };
   const monitor = createMonitor();
-  const step = async () => {
-    const items = INTEGRATIONS.melissae.alerts(await INTEGRATIONS.melissae.fetch(w), w);
+  const step = (online) => {
+    const items = alerts({}, w).map((i) => ({ ...i, online }));
     return monitor.update(items, Object.fromEntries(items.map((i) => [i.id, i]))).map((e) => message({ lang: 'fr' }, e).title);
   };
-  const cfg = (await api('GET', '/api/config')).json;
-  try {
-    const r = await api('PUT', '/api/config', {
-      ...cfg, widgets: cfg.widgets.map((x) => (x.id === 'melissae-off' ? { ...x, alert: true } : x)), notify: { type: 'webhook', url: `http://localhost:${hookPort}/`, lang: 'fr' },
-    });
-    assert.equal(r.status, 200, r.text);
-    assert.equal(r.json.widgets.find((x) => x.id === 'melissae-off').alert, true, 'case enregistrée');
-    await mock('critical', 0);
-    assert.deepEqual(await step(), [], 'rien au départ, même avec un capteur déjà injoignable');
-    await mock('vps-paris', 'unreachable');
-    await mock('critical', 2);
-    assert.deepEqual(await step(), [], 'pas dès le premier échec');
-    assert.deepEqual(await step(), ['🔴 Honeypot · vps-paris est hors ligne', '🛡️ Alerte critique à trier dans Honeypot (2)']);
-    await mock('vps-paris', 'healthy');
-    await mock('critical', 0);
-    assert.deepEqual(await step(), ['🟢 Honeypot · vps-paris est de nouveau en ligne', '🟢 Plus d’alerte critique à trier : Honeypot']);
-    assert.deepEqual(received, [], 'manager injoignable depuis le début : pas d’alerte');
-  } finally {
-    await mock('vps-paris', 'healthy');
-    await mock('critical', 1);
-    const now = (await api('GET', '/api/config')).json;
-    await api('PUT', '/api/config', { ...now, notify: { type: '' }, widgets: now.widgets.map((x) => (x.id === 'melissae-off' ? { ...x, alert: false } : x)) });
-    hook.close();
-  }
+  assert.deepEqual([step(true), step(false), step(false), step(true)], [[], [], ['🔴 Honeypot est hors ligne'], ['🟢 Honeypot est de nouveau en ligne']]);
+  assert.ok(offlineCodes.includes('unreachable') && !offlineCodes.includes('melissae_token'), 'jeton expiré : pas « hors ligne »');
 });
 
 test('Alertes des widgets : éléments surveillés et messages', async () => {
@@ -1753,15 +1758,15 @@ test('Certificats HTTPS : vérifiés pour une adresse publique, pas pour le rés
     const { lookup } = dns.promises;
     const seen = [];
     server.removeAllListeners('request');
-    server.on('request', (req, res) => { seen.push(req.headers.authorization); res.end('{"totalLogs":1}'); });
+    server.on('request', (req, res) => { seen.push(req.headers.authorization); res.end('{"total":1,"threats":[],"campaigns":[]}'); });
     dns.promises.lookup = async () => [{ address: '127.0.0.1', family: 4 }, { address: '203.0.113.1', family: 4 }];
     try {
-      const w = { id: 'tls', url, username: 'analyste', password: 'secret' };
+      const w = { id: 'tls', url, apiKey: 'mls_x' };
       await assert.rejects(INTEGRATIONS.melissae.fetch(w), (e) => e.key === 'melissae_tls');
-      assert.deepEqual(seen, [], 'mot de passe jamais envoyé');
+      assert.deepEqual(seen, [], 'jeton jamais envoyé');
       const d = await INTEGRATIONS.melissae.fetch({ ...w, insecureTls: true });
-      assert.equal(d.events, 1);
-      assert.ok(seen.length && seen.every((x) => x.startsWith('Basic ')));
+      assert.equal(d.attackers, 1);
+      assert.ok(seen.length && seen.every((x) => x === 'Bearer mls_x'));
     } finally {
       dns.promises.lookup = lookup;
     }

@@ -5,7 +5,7 @@ Toutes les évolutions notables du projet. Format inspiré de [Keep a Changelog]
 ## [Non publié]
 
 ### Ajouté
-- Widget **Melissae** (honeypot) : événements et attaquants des dernières 24 h, protocoles visés, alertes à trier, attaquants les plus dangereux, campagnes actives et capteurs en panne. Blocs au choix. « M’alerter » : notification quand Melissae ou un capteur ne répond plus, et quand une alerte critique attend d’être triée. Un visiteur non connecté ne voit que les nombres. Certificat auto-signé à une adresse publique : une case du widget permet de l’accepter, pour lui seul (#105).
+- Widget **Melissae** (honeypot, version 2.12 ou plus) : attaquants des dernières 24 h, malveillants et suspects, les plus dangereux avec leur score, les services visés et leur opérateur, et campagnes actives. Blocs au choix. Connexion par jeton de lecture révocable, sans compte ni mot de passe. « M’alerter » : notification quand Melissae ne répond plus. Un visiteur non connecté ne voit que les nombres. Certificat auto-signé à une adresse publique : une case du widget permet de l’accepter, pour lui seul (#105).
 
 ## [0.33.0] - 2026-11-18
 
