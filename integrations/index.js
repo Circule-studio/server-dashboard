@@ -22,7 +22,7 @@
 //   history(w, range, query, loadData) : courbes d'une machine du widget (voir history.js).
 //   alerts(d, w)  éléments surveillés par les notifications quand « M'alerter » est coché :
 //                 [{ id stable, name, url, online, problem?, value? }] tirés des données d (ex. VM
-//                 Proxmox arrêtée). problem : 'disk', 'cert', 'backup', 'lastbackup', 'smart', 'attacks', 'security' ou 'triage' pour un message adapté (notify.js)
+//                 Proxmox arrêtée). problem : 'disk', 'cert', 'backup', 'lastbackup', 'smart', 'attacks' ou 'security' pour un message adapté (notify.js)
 //   offlineCodes  codes d'erreur qui veulent dire « machine éteinte » : alerte sur `${id}:machine`
 
 const { request, fail } = require('./lib');

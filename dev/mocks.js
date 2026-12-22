@@ -33,7 +33,7 @@
 //   CrowdSec     http://localhost:18093  machine dashboard / crowdsec-pass, ou clé de bouncer crowdsec-bouncer
 //   Traefik      http://localhost:18094 (sans mot de passe) ou :18098 avec traefik / traefik-pass
 //   Wazuh        API http://localhost:18095  wazuh-wui / wazuh-pass ; indexer http://localhost:18097  admin:indexer-pass
-//   Melissae     http://localhost:18105  analyste / melissae-pass (honeypot)
+//   Melissae     http://localhost:18105  jeton mls_melissae-token (honeypot)
 //   Registre     http://localhost:18099 : images du faux Docker, pour le widget Mises à jour
 //   Loki         http://localhost:18100 (sans mot de passe) ou :18103 avec loki / loki-pass ou le jeton loki-token
 //   Authelia     http://localhost:18101 (métriques)
